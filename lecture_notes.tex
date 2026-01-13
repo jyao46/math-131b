@@ -1,0 +1,177 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{fancyhdr}
+\usepackage{thmtools}
+\usepackage{enumitem}
+
+% List spacing settings - reduce space between bullets and before/after lists
+\setlist[itemize]{nosep, topsep=3pt, partopsep=0pt, itemsep=2pt}
+\setlist[enumerate]{nosep, topsep=3pt, partopsep=0pt, itemsep=2pt}
+
+% Define theorem-like environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[subsection]
+\newtheorem{example}[definition]{Example}
+\newtheorem{recall}[definition]{Recall}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}[definition]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{note}[definition]{Note}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{Math 131B: Analysis}}
+\fancyhead[R]{Winter 2026}
+\fancyfoot[C]{\thepage}
+
+\title{Math 131B: Analysis\\Lecture Notes}
+\author{Jessica Yao\\Professor Changying Ding}
+\date{UCLA Winter 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% ========================
+% SECTION 1: METRIC SPACES
+% ========================
+
+\section{Metric Spaces}
+
+% subsection: definitions and examples
+\subsection{Definitions and examples}
+
+\begin{definition}[Metric Space]
+A metric space $(X, d)$ is a set $X$ with a formulation $d: X \times X \to \mathbb{R}$ with the following properties:
+\begin{itemize}
+    \item $d(x, x) = 0$, for all $x \in X$.
+    \item $d(x, y) > 0$, for all $x, y \in X, x \neq y$.
+    \item $d(x, y) = d(y, x)$, for all $x, y \in X$
+    \item $d(x, z) \leq d(x, y) + d(y, z)$, for all $x, y, z \in X$ (Triangle Inequality).
+\end{itemize}
+\end{definition}
+
+\begin{definition}
+Let $(X, d)$ be a metric space. A sequence $\{x_n\} \subset X$ converges to $x \in X$ if $\forall \varepsilon > 0$, $\exists N \in \mathbb{N}$ such that $d(x_n, x) < \varepsilon$ for all $n \geq N$.
+\end{definition}
+
+\begin{proposition}
+Let $\{(x_n, y_n)\} \subset \mathbb{R}^2$ be a sequence, $(x,y) \in \mathbb{R}^2$. Then $(x_n, y_n)$ converges to $(x,y)$ in $d_{l^1}, d_{l^2}, d_{l^\infty}$ if and only if $|x_n - x| \to 0$ and $|y_n - y| \to 0$.
+\end{proposition}
+
+% subsection: point-set toplogy of metric spaces
+\subsection{Some point-set topology of metric spaces}
+
+\begin{definition}
+Given a metric space $(X, d), x_0 \in X, r > 0$. Then the ball centered at $x_0$ with radius $r$ is the set 
+$$B_{(X, d)}(x_0, r) = \{x \in X : d(x_0, x) < r\}$$
+\end{definition}
+
+\begin{definition}
+Given $(X, d)$ a metric space, $E \subset X$ subset.
+\begin{itemize}
+    \item \underline{Interior}: a point $x_0 \in X$ is an interior point of $E$ if $\exists r > 0$ such that $B(x_0, r) \subset E$.
+    \item \underline{Exterior}: a point $x_0 \in X$ is an exterior point of $E$ if $\exists r > 0$ such that $B(x_0, r) \cap E = \emptyset$.
+    \item \underline{Boundary}: a point $x_0 \in X$ is a boundary point of $E$ if it is neither an interior nor exterior point of $E$.
+    \item \underline{Adherent}: a point $x_0 \in X$ is an adherent point of $E$ if $\forall r > 0$, $B(x_0, r) \cap E \neq \emptyset$ ($x_0$ is either interior or boundary).
+    \item \underline{Closure}: the closure of $E$, denoted $\overline{E}$, is the set of all adherent points of $E$.
+\end{itemize}
+\end{definition}
+
+\begin{definition}
+Given $(X, d)$ a metric space, $E \subset X$ subset. We say:
+\begin{itemize}
+    \item $E$ is closed if $E = \overline{E}$ (i.e. $E$ contains all the boundary points).
+    \item $E$ is open if $E \cap \partial E = \emptyset$, (i.e. every point of $E$ is an interior point). ($\partial E$ denotes all boundary points of $E$).
+\end{itemize}
+\end{definition}
+
+% subsection: relative topology
+\subsection{Relative topology}
+Skip - leave to reading
+
+% subsection: cauchy sequences and complete metric spaces
+\subsection{Cauchy sequences and complete metric spaces}
+
+\begin{definition}[Subsequence]
+Let $(X, d)$ be a metric space and $\{x_n\}_{n \in \mathbb{N}} \subset X$ be a sequence. A subsequence of $\{x_n\}$ is a sequence of the form $\{x_{n_k}\}_{k \in \mathbb{N}}$ where $n_k \in \mathbb{N}$ and $n_1 < n_2 < n_3 < \ldots < n_k < n_{k+1} < \ldots$ is a strictly increasing sequence of natural numbers.
+\end{definition}
+
+\begin{definition}[Limit Point]
+Let $(X, d)$ be a metric space and $\{x_n\} \subset X$ a sequence. A point $x_0 \in X$ is a limit point of $\{x_n\}$ if there exists a subsequence $\{x_{n_k}\}$ of $\{x_n\}$ such that $\lim_{k \to \infty} x_{n_k} = x_0$. (In short, a limit of a sequence is the limit of some subsequence).
+\end{definition}
+
+\begin{definition}[Cauchy Sequence]
+Let $(X, d)$ be a metric space and $\{xx_n\} \subset X$ a sequence. We say that $\{x_n\}$ is a Cauchy sequence if for every $\varepsilon > 0$, there exists $N \in \mathbb{N}$ such that $d(x_n, x_m) < \varepsilon$ for all $m, n \geq N$.
+\end{definition}
+
+\begin{definition}[Complete Metric Space]
+A metric space $(X, d)$ is complete if every Cauchy sequence in $X$ converges.
+\end{definition}
+
+\begin{remark}
+convergent $\implies$ cauchy always, but not other way
+\end{remark}
+
+\begin{remark}
+Completeness allows us to make sure that limits of sequences stay inside metric spaces.
+\end{remark}
+
+\begin{proposition}
+Given a metric space $(X, d)$ and a subset $Y \subset X$
+\begin{itemize}
+    \item If $(Y, d|_{Y \times Y})$ is complete, then $Y$ is closed. (complete $\implies$ closed)
+    \item If $(X, d)$ is complete and $Y \subset X$ is closed, then $(Y, d|_{Y \times Y})$ is complete. (closed $\implies^*$ complete)
+\end{itemize}
+\end{proposition}
+
+% subsection: compact metric spaces
+\subsection{Compact metric spaces}
+
+\begin{recall}
+For any sequence $\{x_n\}$ that is a closed and bounded subset of $\mathbb{R}$, there is a convergent subsequence $\{x_{n_k}\}$ of $\{x_n\}$.
+\end{recall}
+
+\begin{definition}[Boundedness]
+Let $(X, d)$ be a metric space and $S \subset X$ a subset. We say that $S$ is bounded if there exists $x \in X$ and $r > 0$ such that $S \subset B(x, r)$.
+\end{definition}
+
+\begin{definition}[Compactness]
+Let $(X, d)$ be a metric space. We say $(X, d)$ is compact if and only if every sequence $\{x_n\} \subset (X, d)$ has a convergent subsequence.
+\end{definition}
+
+\begin{remark}
+In general, closed + bounded $\not\implies$ compact (e.g. the discrete metric space).
+\end{remark}
+
+\begin{proposition}
+Let $(X, d)$ be a metric space and $Y \subset X$ a subset such that $(Y, d|_{Y \times Y})$ is compact. Then $Y$ is closed and bounded.
+\end{proposition}
+
+\begin{lemma}
+Let $(X, d)$ be a metric space and $Y \subset X$ a subset. If $x \in X$ is adherent to $Y$, then there exists $\{y_n\} \subset Y$ such that $\lim_{n\to\infty} y_n = x$.
+\end{lemma}
+
+
+
+
+
+
+
+
+
+
+\end{document}
