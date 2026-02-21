@@ -64,13 +64,23 @@ A metric space $(X, d)$ is a set $X$ with a formulation $d: X \times X \to \math
 \end{itemize}
 \end{definition}
 
-\begin{definition}
+\begin{definition}[Convergence]
 Let $(X, d)$ be a metric space. A sequence $\{x_n\} \subset X$ converges to $x \in X$ if $\forall \varepsilon > 0$, $\exists N \in \mathbb{N}$ such that $d(x_n, x) < \varepsilon$ for all $n \geq N$.
 \end{definition}
 
 \begin{proposition}
 Let $\{(x_n, y_n)\} \subset \mathbb{R}^2$ be a sequence, $(x,y) \in \mathbb{R}^2$. Then $(x_n, y_n)$ converges to $(x,y)$ in $d_{l^1}, d_{l^2}, d_{l^\infty}$ if and only if $|x_n - x| \to 0$ and $|y_n - y| \to 0$.
 \end{proposition}
+
+\begin{definition}
+Common metrics:
+\begin{itemize}
+    \item $d_{l^1}(x, y) = |x_1 - y_1| + \cdots + |x_n - y_n|$ for $x = (x_1, \ldots, x_n), y = (y_1, \ldots, y_n) \in \mathbb{R}^n$
+    \item $d_{l^2}(x, y) = \sqrt{(x_1 - y_1)^2 + \cdots + (x_n - y_n)^2}$ for $x = (x_1, \ldots, x_n), y = (y_1, \ldots, y_n) \in \mathbb{R}^n$
+    \item $d_{l^\infty}(x, y) = \max\{|x_1 - y_1|, \ldots, |x_n - y_n|\}$ for $x = (x_1, \ldots, x_n), y = (y_1, \ldots, y_n) \in \mathbb{R}^n$
+    \item $d_{\text{disc}}(x ,y) = \begin{cases} 0 & x = y \\ 1 & x \neq y \end{cases}$
+\end{itemize}
+\end{definition}
 
 % subsection: point-set toplogy of metric spaces
 \subsection{Some point-set topology of metric spaces}
@@ -107,15 +117,18 @@ Skip - leave to reading
 \subsection{Cauchy sequences and complete metric spaces}
 
 \begin{definition}[Subsequence]
-Let $(X, d)$ be a metric space and $\{x_n\}_{n \in \mathbb{N}} \subset X$ be a sequence. A subsequence of $\{x_n\}$ is a sequence of the form $\{x_{n_k}\}_{k \in \mathbb{N}}$ where $n_k \in \mathbb{N}$ and $n_1 < n_2 < n_3 < \ldots < n_k < n_{k+1} < \ldots$ is a strictly increasing sequence of natural numbers.
+Let $(X, d)$ be a metric space and $\{x_n\}_{n \in \mathbb{N}} \subset X$ be a sequence.
+A subsequence of $\{x_n\}$ is a sequence of the form $\{x_{n_k}\}_{k \in \mathbb{N}}$ where $n_k \in \mathbb{N}$ and $n_1 < n_2 < n_3 < \ldots < n_k < n_{k+1} < \ldots$ is a strictly increasing sequence of natural numbers.
 \end{definition}
 
 \begin{definition}[Limit Point]
-Let $(X, d)$ be a metric space and $\{x_n\} \subset X$ a sequence. A point $x_0 \in X$ is a limit point of $\{x_n\}$ if there exists a subsequence $\{x_{n_k}\}$ of $\{x_n\}$ such that $\lim_{k \to \infty} x_{n_k} = x_0$. (In short, a limit of a sequence is the limit of some subsequence).
+Let $(X, d)$ be a metric space and $\{x_n\} \subset X$ a sequence. A point $x_0 \in X$ is a limit point of $\{x_n\}$ if there exists a subsequence $\{x_{n_k}\}$ of $\{x_n\}$ such that $\lim_{k \to \infty} x_{n_k} = x_0$.
+(In short, a limit of a sequence is the limit of some subsequence).
 \end{definition}
 
 \begin{definition}[Cauchy Sequence]
-Let $(X, d)$ be a metric space and $\{xx_n\} \subset X$ a sequence. We say that $\{x_n\}$ is a Cauchy sequence if for every $\varepsilon > 0$, there exists $N \in \mathbb{N}$ such that $d(x_n, x_m) < \varepsilon$ for all $m, n \geq N$.
+Let $(X, d)$ be a metric space and $\{x_n\} \subset X$ a sequence. We say that $\{x_n\}$ is a Cauchy sequence if for every $\varepsilon > 0$, there exists $N \in \mathbb{N}$ such that
+\[d(x_n, x_m) < \varepsilon \text{ for all } m, n \geq N.\]
 \end{definition}
 
 \begin{definition}[Complete Metric Space]
@@ -165,10 +178,455 @@ Let $(X, d)$ be a metric space and $Y \subset X$ a subset such that $(Y, d|_{Y \
 Let $(X, d)$ be a metric space and $Y \subset X$ a subset. If $x \in X$ is adherent to $Y$, then there exists $\{y_n\} \subset Y$ such that $\lim_{n\to\infty} y_n = x$.
 \end{lemma}
 
+\begin{remark}
+compact $\implies$ closed + bounded, closed + bounded $\not\implies$ compact
+\end{remark}
+
+\begin{theorem}[Heine-Borel Theorem]
+Let $(X, d)$ be a metric space and $Y \subset X$ a subset. If $Y$ is compact, then for any collection of open subsets of $X$, $\{v_\alpha\}_{\alpha \in A}$
+such that $Y \subset \cup_{\alpha \in A} v_\alpha$, there exists a finite subset $F \subset A$ such that $Y \subset \cup_{\alpha \in F} v_\alpha$.
+(i.e. any open cover of a compact set has a finite subcover).
+\end{theorem}
+
+
+
+% ==============================
+% SECTION 2: CONTINUOUS FUNCTIONS
+% ==============================
+
+\section{Continuous Functions on Metric Spaces}
+
+% subsection: continuous functions
+\subsection{Continuous functions}
+
+\begin{definition}[Continuous Functions]
+Let $(X, d_X)$ and $(Y, d_Y)$ be metric spaces and let $f: X \to Y$ be a function. We say $f$ is continuous at $x_0 \in X$ iff for every $\varepsilon > 0$, there exists $\delta > 0$ such that $d_Y(f(x), f(x_0)) < \varepsilon$ for all $x \in B(x_0, \delta)$. (Equivalently, for all $\varepsilon > 0$, there exists $\delta > 0$ such that $f(B(x_0, \delta)) \subset B(f(x_0), \varepsilon)$).
+\end{definition}
+
+\begin{recall}
+Recall that $f: \mathbb{R} \to \mathbb{R}$ is continuous at $x_0$ iff for all $\{x_n\} \in \mathbb{R}$ with $\lim x_n = x$, $\lim_{n \to \infty} f(x_n) = f(x) = f( \lim_{n \to \infty} x_n)$.
+\end{recall}
+
+\begin{theorem}
+Let $f(X, d_X) \to (Y, d_Y)$ be a function and $x_0 \in X$. The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+    \item $f$ is continuous at $x_0$.
+    \item For every sequence $\{x_n\} \subset X$ with $\lim_{n \to \infty} x_n = x_0$, we have $\lim_{n \to \infty} f(x_n) = f(x_0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $(X, d_X)$ and $(Y, d_Y)$ be metric spaces and let $f: X \to Y$ be a function. The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+    \item $f$ is continuous. (i.e. $f$ is continuous at every point $x_0 \in X$).
+    \item For all $\{x_n\} \subset X$ convergent, we have $\lim f(x_n) = f(\lim x_n)$.
+    \item For all open set $V \subset Y$, $f^{-1}(V) = \{x \in X | f(x) \in V\} \subset X$ is open.
+    \item For all closed set $K \subset Y$, $f^{-1}(K)$ is closed.
+\end{enumerate}
+\end{theorem}
+
+% subsection: continuity and product spaces
+\subsection{Continuity and product spaces}
+
+skipped
+
+% subsection: continuity and uniform continuity
+\subsection{Continuity and compactness}
+
+\begin{proposition}[Continuous maps preserve compactness]
+Let $f(X, d) \to (Y, d)$ be continuous and $K \subset X$ is compact. Then $f(K)$ is also compact. 
+\end{proposition}
+
+\begin{corollary}
+Let $f: (X, d) \to (\mathbb{R}, |\cdot|)$ be continuous. If $(X, d)$ is compact, then there exists $x_{\max}, x_{\min} \in X$ such that $f(x_{\max}) = \max \{f(x) | x \in X\}$, $f(x_{\min}) = \min \{f(x) | x \in X\}$.
+\end{corollary}
+
+\begin{definition}[Continuity and Uniform Continuity] definition
+\begin{enumerate}
+    \item $f(X, d_X) \to (Y, d_Y)$ is continuous if for all $x_0 \in X$, for all $\varepsilon > 0$, there exists $\delta > 0$ such that $f(B(x_0, \delta)) \subset B(f(x_0), \varepsilon)$.
+    \item $f(X, d_X) \to (Y, d_Y)$ is uniformly continuous if for all $\varepsilon > 0$, there exists $\delta > 0$ such that for all $x, x' \in X$ with $d_X(x, x') < \delta$, we have $d_Y(f(x), f(x')) < \varepsilon$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}
+uniform continuity $\implies$ continuity, but not the other way around. \newline
+$f: [a, b] \to \mathbb{R}$ is continuous if and only if $f$ is uniformly continuous.
+\end{remark}
+
+\begin{theorem}
+Let $f(X, d) \to (Y, d)$ is be a function. If $(X, d)$ is compact, then $f$ is continuous if and only if $f$ is uniformly continuous.
+\end{theorem}
+
+
+% subsection: continuity and connectedness
+\subsection{Continuity and connectedness}
+
+skipped in lecture
+
+\begin{definition}[Connected spaces]
+Let $(X, d)$ be a metric space. We say $X$ is \textit{disconnected} if and only if there exists disjoint non-empty open sets $V$ and $W$ such that $V \cup W = X$.
+(Equivalently, $X$ is disconnected if and only if $X$ contains a non-empty proper subset which is simultaneously closed and open.)
+We say that $X$ is \textit{connected} if and only if it is non-empty and not disconnected.
+\end{definition}
+
+\begin{definition}[Connected sets]
+Let $(X, d)$ be a metric space, and let $Y$ be a subset of $X$. We say that $Y$ is \textit{connected} if and only if the metric space $(Y, d|_{Y \times Y})$ is connected, and we say that $Y$ is \textit{disconnected} if and only if the metric space $(Y, d|_{Y \times Y})$ is disconnected.
+\end{definition}
+
+\begin{theorem}
+Let $X$ be a subset of the real line $\mathbf{\mathbb{R}}$. Then the following statements are equivalent.
+\begin{enumerate}[label=(\alph*)]
+    \item $X$ is connected.
+    \item Whenever $x, y \in X$ and $x < y$, the interval $[x, y]$ is also contained in $X$.
+    \item $X$ is an interval.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Continuity preserves connectedness]
+Let $f: X \to Y$ be a continuous map from one metric space $(X, d_X)$ to another $(Y, d_Y)$. Let $E$ be any connected subset of $X$. Then $f(E)$ is also connected.
+\end{theorem}
+
+\begin{corollary}[Intermediate value theorem]
+Let $f: X \to \mathbb{R}$ be a continuous map from one metric space $(X, d_X)$ to the real line. Let $E$ be any connected subset of $X$, and let $a, b$ be any two elements of $E$.
+Let $y$ be a real number between $f(a)$ and $f(b)$, i.e. either $f(a) \leq y \leq f(b)$ or $f(a) \geq y \geq f(b)$. Then there exists $c \in E$ such that $f(c) = y$.
+\end{corollary}
+
+
+% SECTION 3: UNIFORM CONVERGENCE
+
+\section{Uniform Convergence (Of Functions)}
+
+We will consider what it means for a sequence of \textit{functions} from one metric space to another to converge.
+Sequence of functions $f^{(1)}, f^{(2)}, \dots,$ with each function $f^{(n)}:X \to Y$ being a function from $X$ to $Y$.
+What does it mean for this sequence of functions to converge to some limiting function $f$?
+\newline The two most important concept of convergence of functions are \textit{pointwise convergence} and \textit{uniform convergence}.
+
+% subsection: limiting values of functions
+\subsection{Limiting Values of Functions}
+
+hello
+
+% subsection: pointwise and uniform convergence
+\subsection{Pointwise and Uniform Convergence}
+
+\begin{definition}[Pointwise Convergence]
+Let $f_n: (X, d_X) \to (Y, d_Y)$ be a sequence of functions. We say $\{f_n\}$ converges pointwise to $f: (X, d_X) \to (Y, d_Y)$ if for all $x \in X$, we have $\lim_{n \to \infty} f_n (x) = f(x)$.
+i.e. for all $\epsilon > 0$, there exists $N \in \mathbb{N}$ such that $d_Y(f(x), f_n(x)) < \epsilon$ for all $n \geq N$.
+\end{definition}
+
+\begin{remark}
+Pointwise convergence of functions is a generalization of usual convergence of sequences.
+\end{remark}
+
+\begin{remark}
+Let $f_n(x) = x^n$ be continuous and differentiable, but the limit \[f(x) = \begin{cases} 0 & x \in [0, 1) \\ 1 & x = 1 \end{cases}\] is not.
+You can end up with a sequence of bad function if taking pointwise limit or something. \newline
+Take $x_0 \in [0, 1]$, and $\{x_n\}$ a sequence, with $x_k \to x_0$. $\lim_{n \to \infty} (\lim_{k \to \infty} f_n(x_k)) \neq \lim_{k \to \infty} (\lim_{n \to \infty} f_n(x_k))$. Can't switch limit order.
+\end{remark}
+
+\begin{remark}
+$\int_\mathbb{R} f_n(x) dx = 1$, but $\int_\mathbb{R} f_n dx = 0$, so $\lim \int f_n \neq \int \lim f_n$
+\end{remark}
+
+\begin{definition}
+$(X, d_X), (Y, d_Y), E \subset X$. $f: E \to Y, x_0 \in X$ adherent to $E$.
+We say $\lim_{x \to x_0} f(x) = L \in Y$ if for all $\varepsilon > 0$, there exists $\delta > 0$ such that $d(f(x), L) < \varepsilon$ for all $x \in E$ with $d(x, x_0) < \delta$.
+\end{definition}
+
+\begin{proposition}
+We have $\lim_{x \to x_0} f(x) = L \iff$ for all $\{x_n\} \subset E$ that converges to $x_0$, we have $\lim_{n \to \infty} f(x_n) = L$. 
+\end{proposition}
+
+% 1/26
+
+\begin{definition}[Uniform Convergence]
+A sequence $f_n: (X, d) \to (Y, d)$ converges uniformly to $f: X \to Y$ if $\forall \varepsilon > 0$, $\exists N \in \mathbb{N}$ such that $d(f_n(x), f(x)) < \varepsilon$ $\forall n \geq N$ $\forall x \in X$.
+\end{definition}
+
+\begin{remark} pointwise and uniform convergence. \newline
+Pointwise convergence: $f_n \to f$ pointwise if $\forall x \in X$, $\lim f_n(x) = f(x)$.
+i.e. $\forall \varepsilon > 0$, $\exists N \in \mathbb{N}$ such that $d(f(x), f_n(x)) < \varepsilon$ $\forall n \geq N$.
+\newline
+Uniform convergence: $N$ only depends on $\varepsilon$ and works uniformly for all $x \in X$.
+\end{remark}
+
+% subsection: uniform convergence and continuity
+\subsection{Uniform Convergence and Continuity}
+
+\begin{proposition}[Uniform convergence preserves continuity]
+Let $f_n: (X, d) \to (Y, d)$ be continuous. $f_n \to f$ uniformly. Then $f$ is also continuous.
+\end{proposition}
+
+\begin{proposition}
+Let $f_n: X \to Y$ converge uniformly to $f: X \to Y$.
+If $\{x_m\} \subset X$ a sequence such that $\lim_{m \to \infty} f_n(x_m)$ exists for all $n \geq N$, then $\lim_{m \to \infty} (\lim_{n \to \infty} f_n(x_m)) = \lim_{n \to \infty} (\lim_{m \to \infty} f_n(x_m))$.
+\end{proposition}
+
+% subsection: the metric of uniform convergence
+\subsection{The Metric of Uniform Convergence}
+
+% subsection: series of functions; the weierstrass m-test
+\subsection{Series of Functions; The Weierstrass M-Test}
+
+\begin{definition}
+Let $f_n: (X, d) \to (Y, d)$ be a sequence of funcitons.
+\begin{enumerate}[label=\roman*.]
+    \item $\sum_{n=1}^\infty f_n$ converges pointwise if $\{g_N (x) = \sum_{n=1}^N f_n(x)\}_{N \in \mathbb{N}}$ converges pointwise.
+    \item $\sum_{n=1}^\infty f_n$ converges uniformly if $\{g_N (x) = \sum_{n=1}^N f_n(x)\}_{N \in \mathbb{N}}$ converges uniformly.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}
+Let $\sum f_n$ be a series such that $\sum_{n=1}^\infty ||f_n||_\infty$ is convergent. Then $\sum_{n=1}^\infty f_n$ converges uniformly.
+\end{proposition}
+
+\begin{definition}
+Let $f: (X, d) \to \mathbb{R}$ be a function, then $||f||_\infty = \sup\{|f(x)| : x \in X\}$
+\end{definition}
+
+% subsection: uniform convergence and integration
+\subsection{Uniform Convergence and Integration}
+
+\begin{theorem}
+Let $f_n: [a, b] \to \mathbb{R}$ be a sequence of integrable functions. $f_n \to f$ uniformly for a function $f: [a, b] \to \mathbb{R}$.
+Then $f$ is integrable and $\lim_{n \to \infty} \int_{[a,b]} f_n = \int_{[a, b]} \lim f_n = \int_{[a, b]} f$.
+\end{theorem}
+
+\begin{recall}
+Recall that $f: [a, b] \to \mathbb{R}$ is integrable if
+$$\text{upper integral} ~~ \overline\int_{[a, b]} f = ~ \text{lower integral} ~~ \underline{\int}_{[a, b]} f$$
+where
+$$\overline\int_{[a, b]} f = \inf\{U(f, p) ~|~ \text{p is a partition of } [a, b]\}$$
+$$U(f, p) = \sum_{k=1}^n \sup(f([x_{k-1}, x_k])). ~~ |x_k - x_{k-1}| ~ \text{upper sum}$$
+$$\underline\int_{[a, b]} f = \sup\{L(f, p) ~|~ \text{p is a partition of } [a, b]\}$$
+$$L(f, p) = \sum_{k=1}^n \inf(f([x_{k-1}, x_k])). ~~ |x_k - x_{k-1}| ~ \text{lower sum}$$
+When $\overline\int_{[a, b]} f = \underline\int_{[a, b]} f$, we say $\int_{[a, b]}f = \overline\int_{[a, b]} f$.
+\end{recall}
+
+% subsection: uniform convergence and derivatives
+\subsection{Uniform Convergence and Derivatives}
+
+\begin{theorem}
+Let $f_n: [a, b] \to \mathbb{R}$ be a sequence of differentiable functions and $f_n': [a, b] \to \mathbb{R}$ is continuous and $f_n' \to g$ uniformly.
+If there exists $x_0 \in [a, b]$ such that $\{f_n(x_0)\}_{n \in \mathbb{N}}$ is convergent, then there exists $f: [a, b] \to \mathbb{R}$ such that $f_n \to f$ uniformly and $f' = g$.
+\end{theorem}
 
 
 
 
+\begin{theorem}
+Let $f_n: [a, b] \to \mathbb{R}$ be a sequence of differentiable functions such that $f_n'$ is continuous.
+Suppose $f_n' \to g$ uniformly, and there exists $x_0 \in [a, b]$ such that $\lim_{n \to \infty} f_n(x_0)$ is convergent.
+Then tehre exists $f$ such that $f_n \to f$ uniformly and $f' = g$.
+\end{theorem}
+
+\begin{remark}
+This is roughly $f_n' \to f'$ uniformly $\implies f_n \to f$ uniformly.
+\end{remark}
+
+\begin{definition}
+$f (X, d) \to (\mathbb{R},|\cdot|)$, $||f||_\infty = \sup\{|f(x)| : x \in X\}$
+\end{definition}
+
+\begin{theorem}
+Let $f_n (X, d) \to \mathbb{R}$ be a sequence of continuous functions such that $\sum_{n=1}^\infty ||f_n||_\infty$ is convergent.
+Then $\sum_{n=1}^\infty ||f_n||_\infty$ converges uniformly to $f$ which is continuous.
+\\(i.e. if $g_N = \sum_{n=1}^N f_n$, then $g_N \to f$ uniformly).
+\end{theorem}
+
+\begin{corollary}
+$f_n [a, b] \to \mathbb{R}$. $f_n' [a, b] \to \mathbb{R}$ continuous and $\sum_{n=1}^\infty ||f_n'||_\infty$ convergent.
+Suppose there exists $x_0 \in [a, b]$ such that $\sum_{n=1}^\infty f_n(x_0)$ is convergent, then $\sum_{n=1}^\infty f_n$ is uniformly convergent and $\frac{d}{dx} (\sum f_n) = \sum(\frac{d}{dx} f_n)$.
+\end{corollary}
+
+% subsection: uniform approximation by polynomials
+\subsection{Uniform Approximation by Polynomials}
+
+
+
+% SECTION 4: POWER SERIES
+
+\section{Power Series}
+
+% subsection: formal power series
+\subsection{Formal Power Series}
+
+\begin{definition}[Formal Power Series]
+Let $a$ be a real number. A \textit{formal power series centered at a} is any series of the form $\sum_{n=0}^\infty c_n(x-a)^n$ where $c_0, c_1, \dots$ is a sequence of real numbers (not dependeing on $x$);
+we refer to $c_n$ as the $n^{th}$ coefficient of this series. Note that each term $c_n(x-a)^n$ in this series is a function of a real variable $x$.
+\end{definition}
+
+\begin{definition}[Radius of Convergence]
+Let $\sum_{n=0}^\infty c_n(x-a)^n$ be a formal power series. We define the \textit{radius of convergence} $R$ of this series to be the quantity
+$$R := \frac{1}{\lim \sup_{n \to \infty} |c_n|^{1/n}} = \lim_{n \to \infty} \inf \frac{1}{|c_n|^{1/n}}$$
+where we adopt the convention that $\frac{1}{0} = +\infty$ and $\frac{1}{+\infty} = 0$.
+\end{definition}
+
+\begin{theorem}
+Let $\sum_{n=0}^\infty c_n(x-a)^n$ be a formal power series with radius of convergence $R > 0$, and $f(x) = \sum_{n=0}^\infty c_n(x-a)^n$ be the function on $(a-R, a+R)$.
+\begin{enumerate}[label=(\alph*)]
+    \item For all $r \in (0, R)$, then $\sum_{n=0}^\infty c_n(x-a)^n$ converges uniformly to $f$ on $[a-r, a+r]$. \newline In particular, $f(x)$ is continuous on $[a-r, a+r]$ for all $r \in (0, R) \implies f(x)$ continuous on $(a-R, a+R)$.
+    \item $f$ is differentiable on $(a-R, a+R)$ and for all $r \in (0, R)$, we have $\sum_{n=1}^\infty c_n \cdot n \cdot (x-a)^{n-1}$ converges to $f'$ uniformly on $[a-r, a+r]$.
+    \item For all $[b, c] \subset (a-R, a+R)$, $\displaystyle\int_{[b, c]} f = \sum_{n=0}^\infty \displaystyle\int_{[b, c]} c_n (x-a)^n = \sum_{n=0}^\infty \left(\frac{c_n}{n+1} (x-a)^{n+1}\right) \Big|_b^c$
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+$\sum_{n=0}^\infty c_n(x-a)^n$ is uniformly convergent on $[a-r, a+r]$ for all $r \in (0, R)$ but not uniform and only pointwise convergent on $(a-R, a+R)$.
+\end{remark}
+
+
+% subsection: real analytic functions
+\subsection{Real Analytic Functions}
+
+\begin{definition}[Real Analytic Functions]
+Let $f: E \to \mathbb{R}$ be a function, $E \subset \mathbb{R}$, and $a \in E$ an interior point.
+We say $f$ is \textit{real analytic} at $a$ if there exists $r > 0$ such that $(a-r, a+r) \subset E$ and there exists a power series $\sum c_n (x-a)^n$ with $R > r$ and $f(x) = \sum c_n (x-a)^n$ for $x \in (a-r, a+r)$.
+\newline $f$ is \textit{real analytic} over $E$ if it's real analytic at every interior point of $E$.
+\end{definition}
+
+\begin{proposition}[Real analytic functions are infinitely differentiable]
+Let $f: E \to \mathbb{R}$ be a real analytic function over $E$. Then $f$ is differentiable at every point in $\text{Int}(E)$.
+\end{proposition}
+
+\begin{remark}
+If $f$ is real analytic over $E$, then $f'$ is also real analytic.
+\newline In general: $f^{(k)}(x) = \sum_{n=k}^\infty c_n n (n-1) \dots (n-k+1) (x-a)^{n-k}$.
+\end{remark}
+
+\begin{corollary}[Taylor's Theorem]
+Let $f: E \to \mathbb{R}$ be a function, $a \in \text{Int}(E)$.
+Suppose $f$ is real analytic at $a$, i.e. $\exists r > 0$ such that $f(x) = \sum_{n=0}^\infty c_n (x-a)^n$ on $(a-r, a+r)$.
+Then $f(x) = \sum_{n=0}^\infty \frac{f^{(n)}(a)}{n!} (x-a)^n$, $x \in (a-r, a+r)$.
+\end{corollary}
+
+\begin{corollary}[Uniqueness of power series]
+Let $E \subset \mathbb{R}$ be a subset and $f: E \to \mathbb{R}$ a real analytic function at $a \in \text{Int}(E)$.
+If $f(x) = \sum c_n (x-a)^n$, $f(x) = \sum d_n (x-a)^n$ for $x \in (a-r, a+r) \subset E$, and both have radius of convergence $R > r$, then $c_n = d_n$.
+\end{corollary}
+
+\begin{remark}
+A function may have different power series expansions at different points.
+\end{remark}
+
+
+% subsection: abel's theorem
+\subsection{Abel's Theorem}
+
+% subsection: multiplication of power series
+\subsection{Multiplication of Power Series}
+
+\begin{theorem}
+If $f, g: (a-r, a+r) \to \mathbb{R}$ are analytic functions with power series expansions
+$$ f(x) = \sum_{n=0}^\infty c_n(x-a)^n, ~~ g(x) = \sum_{n=0}^\infty d_n(x-a)^n $$
+Then $fg: (a-r, a+r) \to \mathbb{R}$ is also real analytic and
+$$(fg)(x) = \sum_{n=0}^\infty e_n(x-a)^n, ~~ e_n = \sum_{m=0}^n c_m d_{n-m}$$
+\end{theorem}
+
+\begin{remark}
+If $f, g$ are polynomials, then the formula for $e_n$ is derived for computation. ??
+\end{remark}
+
+\begin{lemma}
+Let $\{a_n\}, \{b_n\}$ be two sequences. If $\exists K > 0$ such that $\sum_{n=1}^N\sum_{m=1}^M |a_n| |b_m| \leq K$ for all $N, M \in \mathbb{N}$,
+then $\sum_{n=1}^\infty\left(\sum_{m=1}^\infty |a_n| |b_m|\right) = \sum_{m=1}^\infty\left(\sum_{n=1}^\infty |a_n| |b_m\right)$. (Fubini's Theorem)
+\end{lemma}
+
+% subsection: the exponential and logarithm functions
+\subsection{The Exponential and Logarithm Functions}
+
+\begin{definition}[Exponential Function]
+For every real number $x$, we define the \textit{exponential function} $\exp(x)$ to be the real number $\exp(x) := \sum_{n=0}^\infty \frac{x^n}{n!}$ for all $x \in \mathbb{R}$.
+\end{definition}
+
+\begin{theorem}[Basic properties of exponential]
+Properties of $\exp$:
+\begin{enumerate}
+    \item $\sum_{n=0}^\infty \frac{x^n}{n!}$ has radius of convergence $R = +\infty$, so $\sum_{n=0}^\infty \frac{x^n}{n!}$ is arbitrarily convergent.
+    \item $\exp(x)$ is infinitely differentiable and $\exp'(x) = \exp(x)$
+    \item $\exp(x)\exp(y) = \exp(x+y)$ for all $x, y \in \mathbb{R}$
+    \item $\exp(-x) = \frac{1}{\exp(x)}$ for all $x \in \mathbb{R}$
+    \item $\exp(x) = e^x$ is strictly increasing and $\lim_{x \to +\infty} \exp(x) = +\infty, ~ \lim_{x \to -\infty} \exp(x) = 0$
+\end{enumerate}
+\end{theorem}
+
+\begin{definition}
+The natural number $e = \exp(1) = \sum_{n=0}^\infty \frac{1}{n!}$
+\end{definition}
+
+\begin{proposition}
+$\exp(x) = e^x$ for all $x \in \mathbb{R}$
+\end{proposition}
+
+\begin{definition}[Logarithm Function]
+The \textit{logarithm function} $\ln: (0, +\infty) \to \mathbb{R}$ is defined to be the inverse function of $\exp: \mathbb{R} \to (0, +\infty)$.
+\end{definition}
+
+\begin{theorem}[Logarithm properties]
+Properties of $\ln$:
+\begin{enumerate}
+    \item $\ln'(x) = \frac{1}{x}$
+    \item For all $x \in (-1, 1), ~\ln(1-x) = -\sum_{n=1}^\infty \frac{x^n}{n}$
+\end{enumerate}
+\end{theorem}
+
+
+% subsection: digression on complex numbers
+\subsection{Digression on Complex Numbers}
+To proceed, we need the complex number system $\mathbb{C}$.
+
+\begin{definition}[Complex Numbers]
+The set of complex numbers $\mathbb{C} = \{a+bi | a, b \in \mathbb{R}\}$, where $i$ is the imaginary number i.e. $i^2 = -1$.
+\end{definition}
+
+\begin{definition}[Definitions]
+Definitions:
+\begin{enumerate}
+    \item Addition: $(a+bi) + (c+di) = (a+c) + (b+d)i$
+    \item Multiplication: $(a+bi)(c+di) = (ac - bd) + (ad + bc)i$
+    \item Conjugation: $\overline{a+bi} = a - bi$
+    \item Absolute value: $|a+bi| = \sqrt{a^2 + b^2} = ((a+bi)(\overline{a+bi}))^{1/2}$
+    \item Multiply by $i$: rotation counterclockwise by $90^\circ$
+    \item Real and imaginary parts: $\text{Re}(a+bi) = a, ~ \text{Im}(a+bi) = b \newline a+bi = \text{Re}(a+bi) + i\text{Im}(a+bi)$
+    \item Sequence: $\{z_n\} \subset \mathbb{C}, ~ \lim_{n \to \infty} z_n = z \in \mathbb{C}$ if $\lim_{n \to \infty} \text{Re}(z_n) = \text{Re}(z)$ and $\lim_{n \to \infty} \text{Im}(z_n) = \text{Im}(z)$
+    \item Limit Laws: $\{z_n\}, \{w_n\} \subset \mathbb{C}$ two convergent sequences.
+    \begin{itemize}
+        \item $\lim (z_n \pm w_n) = \lim z_n \pm \lim w_n$
+        \item $\lim (c z_n) = c \lim z_n ~~ \forall c \in \mathbb{C}$
+        \item $\lim (z_n w_n) = (\lim z_n)(\lim w_n)$
+        \item $\lim (\overline{z_n}) = \overline{\lim z_n}$
+    \end{itemize}
+    \item Complex exponential: $\exp(z) = \sum_{n=0}^\infty \frac{z^n}{n!}, ~ \forall z \in \mathbb{C}$. By the same proof in the real case, we have $\sum_{n=0}^\infty \frac{z^n}{n!}$ converges absolutely $\forall z \in \mathbb{C}$ (root test).
+            And $\exp(z + w) = \exp(z)\exp(w)$. $\exp(\overline{z}) = \overline{\exp(z)}$/
+\end{enumerate}
+\end{definition}
+
+
+% subsection: trigonometric functions
+\subsection{Trigonometric Functions}
+
+\begin{definition}[Trigonometric functions]
+Let $z \in \mathbb{C}$. We define the \textit{trigonometric functions} by:
+$$\cos(z) = \frac{e^{iz} + e^{-iz}}{2}, ~~ \sin(z) = \frac{e^{iz} - e^{-iz}}{2i}$$
+$$e^{iz} = \exp(iz) = \sum_{n=0}^\infty \frac{(iz)^n}{n!} = 1 + iz + \frac{(iz)^2}{2!} + \frac{(iz)^3}{3!} + \cdots$$
+$$e^{-iz} = \exp(-iz) = \sum_{n=0}^\infty \frac{(-iz)^n}{n!} = 1 - iz + \frac{(-iz)^2}{2!} + \frac{(-iz)^3}{3!} + \cdots$$
+$$\cos(z) = \sum_{n=0}^\infty \frac{(-1)^n z^{2n}}{(2n)!}, ~~ \sin(z) = \sum_{n=0}^\infty \frac{(-1)^n z^{2n+1}}{(2n+1)!}$$
+Note if $z \in \mathbb{R}$, then $\sin(z), \cos(z) \in \mathbb{R}$. $\sin: \mathbb{R} \to \mathbb{R}, ~~ \cos: \mathbb{R} \to \mathbb{R}$. $\sin$ and $\cos$ have radius of convergence $\mathbb{R} = +\infty$
+\end{definition}
+
+\begin{remark}
+$$\sin(x+y) = \frac{e^{i(x+y)} - e^{-i(x+y)}}{2i} = \frac{e^{ix}e^{iy} - e^{-ix}e^{-iy}}{2i} = \sin(x)\cos(y) + \cos(x)\sin(y)$$
+$$= \sin(x)\cos(y) + \cos(x)\sin(y) = \frac{1}{2i}(e^{i(x+y)} - e^{-i(x+y)})$$
+\end{remark}
+
+\begin{theorem}
+There exists $x > 0$ such that $\sin(x) = 0$.
+\end{theorem}
+
+\begin{definition}
+We define $\pi = \inf\{x \in (0, +\infty) | \sin(x) = 0\}$. \newline
+We define $e^{i\pi} = \cos(\pi) + i \sin(\pi) = -1$.
+\end{definition}
 
 
 
