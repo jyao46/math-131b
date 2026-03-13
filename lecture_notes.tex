@@ -292,7 +292,9 @@ Let $y$ be a real number between $f(a)$ and $f(b)$, i.e. either $f(a) \leq y \le
 \end{corollary}
 
 
+% ==============================
 % SECTION 3: UNIFORM CONVERGENCE
+% ==============================
 
 \section{Uniform Convergence (Of Functions)}
 
@@ -369,10 +371,10 @@ If $\{x_m\} \subset X$ a sequence such that $\lim_{m \to \infty} f_n(x_m)$ exist
 \subsection{Series of Functions; The Weierstrass M-Test}
 
 \begin{definition}
-Let $f_n: (X, d) \to (Y, d)$ be a sequence of funcitons.
+Let $f_n: (X, d) \to (Y, d)$ be a sequence of functions.
 \begin{enumerate}[label=\roman*.]
-    \item $\sum_{n=1}^\infty f_n$ converges pointwise if $\{g_N (x) = \sum_{n=1}^N f_n(x)\}_{N \in \mathbb{N}}$ converges pointwise.
-    \item $\sum_{n=1}^\infty f_n$ converges uniformly if $\{g_N (x) = \sum_{n=1}^N f_n(x)\}_{N \in \mathbb{N}}$ converges uniformly.
+    \item $\sum_{n=1}^\infty f_n$ converges pointwise if $\{g_N (x) = \sum_{n=1}^N f_n(x)\}_{N \in \mathbb{N}}$ converges pointwise as $N \to \infty$.
+    \item $\sum_{n=1}^\infty f_n$ converges uniformly if $\{g_N (x) = \sum_{n=1}^N f_n(x)\}_{N \in \mathbb{N}}$ converges uniformly as $N \to \infty$.
 \end{enumerate}
 \end{definition}
 
@@ -413,11 +415,10 @@ If there exists $x_0 \in [a, b]$ such that $\{f_n(x_0)\}_{n \in \mathbb{N}}$ is 
 
 
 
-
 \begin{theorem}
 Let $f_n: [a, b] \to \mathbb{R}$ be a sequence of differentiable functions such that $f_n'$ is continuous.
 Suppose $f_n' \to g$ uniformly, and there exists $x_0 \in [a, b]$ such that $\lim_{n \to \infty} f_n(x_0)$ is convergent.
-Then tehre exists $f$ such that $f_n \to f$ uniformly and $f' = g$.
+Then there exists $f$ such that $f_n \to f$ uniformly and $f' = g$.
 \end{theorem}
 
 \begin{remark}
@@ -444,7 +445,9 @@ Suppose there exists $x_0 \in [a, b]$ such that $\sum_{n=1}^\infty f_n(x_0)$ is 
 
 
 
+% =======================
 % SECTION 4: POWER SERIES
+% =======================
 
 \section{Power Series}
 
@@ -625,11 +628,171 @@ There exists $x > 0$ such that $\sin(x) = 0$.
 
 \begin{definition}
 We define $\pi = \inf\{x \in (0, +\infty) | \sin(x) = 0\}$. \newline
-We define $e^{i\pi} = \cos(\pi) + i \sin(\pi) = -1$.
+We define $e^{i\pi} = \cos(\pi) + i \sin(\pi) = -1$. (Euler's Formula)
 \end{definition}
 
 
 
+% =========================
+% SECTION 5: FOURIER SERIES
+% =========================
 
+\section{Fourier Series}
+
+Sometimes power series aren't so useful because some functions ($\sqrt{x}$) aren't real analytic and don't have a power series.
+Another way to represent functions is Fourier series, which is a series of trigonometric functions.
+Basically the theory of Fourier series is that just about every periodic function can be decomposed as an (infinite) sum of sines and cosines.
+
+% subsection: periodic functions
+\subsection{Periodic Functions}
+
+\begin{definition}
+Let $L > 0$ be a real number. A function $f: \mathbb{R} \to \mathbb{C}$ is \textit{periodic with period $L$}, or \textit{$L$-periodic}, if $f(x + L) = f(x)$ for all $x \in \mathbb{R}$.
+\newline
+We say $f: \mathbb{R} \to \mathbb{C}$ is \textit{$\mathbb{Z}$-periodic} if $f(x+1) = f(x)$ for all $x \in \mathbb{R}$.
+Equivalently, $f$ is $\mathbb{Z}$-periodic if $f(x + k) = f(x)$ for all $x \in \mathbb{R}$ and $k \in \mathbb{Z}$.
+\end{definition}
+
+\begin{definition}
+Define $C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$ as the set of all continuous $\mathbb{Z}$-periodic functions $f: \mathbb{R} \to \mathbb{C}$.
+\[C(\mathbb{R}/\mathbb{Z}, \mathbb{C}) = \{f: \mathbb{R} \to \mathbb{C} \mid f \text{ is continuous and } f \text{ is } \mathbb{Z}\text{-periodic}\}\]
+Note that $f \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$ is determined by $f$ on $[0, 1)$.
+\end{definition}
+
+\begin{lemma}
+Basic properties of $C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$:
+\begin{enumerate}
+    \item (Boundedness) If $f \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$, then $f$ is bounded, i.e. there exists $M > 0$ such that $|f(x)| \leq M$ for all $x \in \mathbb{R}$.
+    \item (Vector space and algebra properties) If $f, g \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$, then the functions $f+g, f-g, fg$ are also in $C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$. If c is a complex number, then $cf \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$.
+    \item (Closure under uniform limits) If $(f_n)_{n=1}^\infty$ is a sequence of functions in $C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$, and $f_n \to f$ uniformly, then $f \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$.
+\end{enumerate}
+\end{lemma}
+
+% subsection: inner product on C(R/Z, C)
+\subsection{Inner Products on Periodic Functions}
+
+\begin{definition}[Inner Product]
+Let $f, g \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$. Define the \textit{inner product} to be
+$$\langle f, g \rangle = \int_{[0,1]} f(x)\overline{g(x)}dx$$.
+\end{definition}
+\vspace{-1.8em}
+\begin{remark}
+If $f: [0, 1] \to \mathbb{C}, \int_{[0, 1]} f(x) dx = \int_{[0, 1]} (\text{Re}f)(x) dx + i\int_{[0, 1]} (\text{Im}f)(x) dx$.
+\end{remark}
+
+\begin{lemma}[Properties of inner product]
+Let $f, g, h \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$.
+\begin{enumerate}
+    \item $\langle f, g \rangle = \overline{\langle g, f \rangle}$
+    \item $\langle f, f \rangle \geq 0$
+    \item $\langle cf + h, g \rangle = c\langle f, g \rangle + \langle h, g \rangle$, $\forall c \in \mathbb{C}$
+    \item $\langle f, cg + h \rangle = \overline{c}\langle f, g \rangle + \langle f, h \rangle$, $\forall c \in \mathbb{C}$
+    \item $\| f \|_2 = \langle f, f \rangle ^{1/2} = 0$ iff $f = 0$
+    \item $|\langle f, g \rangle| \leq \|f\|_2 \|g\|_2 = \langle f, f \rangle^{1/2}\langle g, g \rangle^{1/2}$
+    \item $\|f + g\|_2 \leq \|f\|_2 + \|g\|_2$
+    \item $\|f + g\|_2 = \|f\|_2 + \|g\|_2$ iff $\langle f, g \rangle = 0$
+    \item $\|cf\|_2 = |c| \cdot \|f\|_2 \forall c \in \mathbb{C}$
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}
+$\| \cdot \|_2$ defines a metric on $C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$.
+$$d_2(f, g) = \|f - g\|_2 = \langle (f-g), (f-g) \rangle^{1/2}$$
+We say $f_n \to f$ in $L^2$ if $\lim_{n \to \infty} \|f_n - f\|_2 = 0$.
+$$\|f\|_\infty = \sup\{|f(x)| : x \in \mathbb{R}\} ~~~ \|f\|_2 = (\int |f(x)|^2 dx)^{1/2}$$
+\end{remark}
+
+% subsection: trigonometic polynomials
+\subsection{Trigonometric Polynomials}
+
+$e_n(x) = e^{2 \pi i n x} \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C}) \forall n \in \mathbb{N}$
+\newline Note $\langle e_n, e_m \rangle = \begin{cases} 1 & n = m \\ 0 & n \neq m \end{cases}$
+
+\begin{definition}
+$f \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$ is a \textit{trig polynomial} if $f = \sum_{n = -N}^N c_n e_n$ for some $N \in \mathbb{N}, c_n \in \mathbb{C}$.
+\end{definition}
+
+\begin{corollary}
+Let $f = \sum_{n = -N}^N c_n e_n$ be a trig polynomial. Then $c_n = \langle f, e_n \rangle$ and $\langle f, e_m \rangle = 0$ for $m > -N$ or $m < N$. In particular, $\|f\|_2 = \left (\sum_{n=-N}^N |c_n|^2 \right )^{1/2}$
+\end{corollary}
+
+\begin{remark}
+If $f \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$ and $n \in \mathbb{Z}$, the n-th \textit{fourier coefficient} of $f$ is $\hat f (n) = \langle f, e_n \rangle = \int_0^1 f(x) e^{-2\pi i n x} dx$.
+The Fourier transform of $f$ is $\hat f : \mathbb{Z} \to \mathbb{C}$.
+\end{remark}
+
+% subsection: periodic convolutions
+\subsection{Periodic Convolutions}
+
+\begin{definition}[Periodic Convolution]
+Let $f, g \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$, the \textit{periodic convolution} $f * g : \mathbb{R} \to \mathbb{C}$ of $f$ and $g$ is
+$$(f * g)(x) = \int_{[0, 1]}f(y) g(x-y)dy$$
+\end{definition}
+
+convolution is like "blurring"
+
+\begin{lemma}[Properties of periodic convolution] Properties
+\begin{enumerate}
+    \item If $f, g \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$, then $f * g \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$
+    \item $f * g = g * f$
+    \item $(cf + h) * g = c(f * g) + h * g$
+    \item $f * e_n = \hat f (n) e_n, \hat f(n) = \langle f, e_n \rangle = \int_0^1 f(x) e^{-2 \pi i n x} dx$
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}
+If $P = \sum_{n = -N}^N c_n e_n$, then $f * p = \sum_{n = -N}^N c_n \hat f(n) e_n$.
+\end{remark}
+
+\begin{definition}[Periodic approximation to the identity]
+Let $\varepsilon > 0, \delta \in (0, 1/2)$. A function $f \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$ is a \textit{periodic ($\varepsilon, \delta$) approximation of identity} if:
+\begin{enumerate}
+    \item $f(x) \geq 0 \forall x \in \mathbb{R}, \int_0^1 f(x) dx = 1$
+    \item $f(x) < \varepsilon \forall x \in (\delta, 1 - \delta)$
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}
+$\forall \varepsilon > 0, \forall \delta \in (0, 1/2)$, there exists a trig polynomial $p$ such that $p$ is a $(\varepsilon, \delta)$ approximation of identity.
+\end{lemma}
+
+
+% subsection: the fourier and plancherel theorems
+\subsection{The Fourier and Plancherel Theorems}
+
+\begin{recall}
+Recall that $f_\varepsilon = f * p_\varepsilon$ where $p_\varepsilon$ is a $(\varepsilon, \delta)$ approximation of identity.
+If $f$ itself is a trig polynomial, then $f = \sum_{n=-\infty}^\infty \hat f(n) e_n$, where $\hat f(n) = \langle f, e_n \rangle$.
+\end{recall}
+
+\begin{theorem}[Fourier Theorem]
+For any $f \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$, the series $\sum_{n=-\infty}^\infty \hat f(n) e_n$ converges in $L^2$ metric to $f$. In other words,
+$$\lim_{N\to\infty} \left\|f - \sum_{n=-N}^N \hat f(n) e_n\right\|_2 = 0$$
+\end{theorem}
+
+\begin{corollary}[Plancherel Theorem]
+For any $f \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$, the series $\sum_{n=-\infty}^\infty |\hat f(n)|^2$ is absolutely convergent and
+$$\|f\|_2^2 = \sum_{n=-\infty}^\infty |\hat f(n)|^2$$
+\end{corollary}
+
+\begin{theorem}
+Let $f \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$ such that $\sum_{n=-\infty}^\infty \hat f(n)$ is absolutely convergent.
+Then the series $\sum_{n=-\infty}^\infty \hat f(n) e_n$ converges to $f$ uniformly.
+\end{theorem}
+
+\begin{remark}
+We always have that $\sum |\hat f(n)|^2$ is absolutely convergent but not $\sum |\hat f(n)|$.
+\end{remark}
+
+\begin{lemma}[Summary] For all $f \in C(\mathbb{R}/\mathbb{Z}, \mathbb{C})$:
+\begin{enumerate}
+    \item There exists $f_n$ trig polynomial such that $\|f_n - f\|_\infty \to 0$ but we don't know what $f_n$ is.
+    \item $\left\|f - \sum_{n=-N}^N \hat f(n) e_n \right\|_2 \to 0$ as $N \to \infty$.
+    \item If $\sum_{n=-\infty}^\infty | \hat f(n)| < \infty$, then $\left\| f - \sum_{n=-N}^N \hat f(n) e_n \right\|_\infty \to 0$ as $N \to \infty$.
+\end{enumerate}
+\end{lemma}
+
+\bigskip
+\textbf{Course Finished.}
 
 \end{document}
